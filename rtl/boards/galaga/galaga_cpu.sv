@@ -97,8 +97,8 @@ module galaga_cpu
     output       [13:0] speech_rom_a,
     input         [7:0] speech_rom_d,
 
-    output ram_pool_pkg::pram_i_t [9:0] pr_i,
-    input  ram_pool_pkg::pram_o_t [9:0] pr_o
+    output ram_pool_pkg::pram_i_t [10:0] pr_i,
+    input  ram_pool_pkg::pram_o_t [10:0] pr_o
 );
 
 reg [3:0] ph = 4'd0;
@@ -530,13 +530,13 @@ always @(posedge clk) begin
     else if (bwr & cs_xlatch & ba[2:0] == 3'd0) gat_bank <= bdo[0];
 end
 
-reg  [7:0] er_mem[64];
+// ER2055 EAROM in pool block 10, stored inverted so the unloaded (zeroed) block reads FF (erased).
+// Port A follows er_addr (set by an earlier bus write), so its read data is settled by the control write.
+wire [7:0] er_q = ~pr_o[10].a_q;
 reg  [5:0] er_addr = 6'd0;
 reg  [7:0] er_data = 8'hFF;
 reg        er_cs1 = 1'b0, er_c1 = 1'b0, er_c2 = 1'b0, er_ck = 1'b0;
 assign earom_q = er_data;
-
-initial for (int i = 0; i < 64; i++) er_mem[i] = 8'hFF;
 
 wire n_cs1 = bdo[3];
 wire n_c1  = ~bdo[1];
@@ -552,13 +552,17 @@ always @(posedge clk) begin
     end
     else if (bwr & cs_earomc) begin
         {er_cs1, er_c1, er_c2, er_ck} <= {n_cs1, n_c1, n_c2, n_ck};
-        if ((er_ctl_act || er_clk_act) && !n_c1) er_mem[er_addr] <= n_c2 ? 8'hFF : (er_mem[er_addr] & er_data);
-        if (er_clk_act && n_c1) er_data <= er_mem[er_addr];
+        if (er_clk_act && n_c1) er_data <= er_q;
     end
-    else if (earom_we) er_mem[earom_addr] <= earom_din;
 end
+assign pr_i[10].a_addr = 16'(er_addr);
+assign pr_i[10].a_d    = ~(n_c2 ? 8'hFF : (er_q & er_data));
+assign pr_i[10].a_we   = bwr & cs_earomc & (er_ctl_act || er_clk_act) & !n_c1;
+assign pr_i[10].b_addr = 16'(earom_addr);
+assign pr_i[10].b_d    = ~earom_din;
+assign pr_i[10].b_we   = earom_we;
 
-assign earom_dout = er_mem[earom_addr];
+assign earom_dout = ~pr_o[10].b_q;
 
 always @(posedge clk) begin
     wdog_reset <= 1'b0;

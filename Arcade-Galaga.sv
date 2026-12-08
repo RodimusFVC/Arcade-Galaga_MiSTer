@@ -108,8 +108,7 @@ localparam CONF_STR = {
 	"P1,Video Options;",
 	"P1O[33:32],Aspect Ratio,Original,Full screen,[ARC1],[ARC2];",
 	"P1O[34],Orientation,Vert,Horz;",
-	"P1O[35],HDMI Flip,Off,On;",
-	"P1O[36],CRT Flip,Off,On;",
+	"P1O[36],Flip Screen,Off,On;",
 	"P1O[46:43],H Position (CRT),0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1O[50:47],V Position (CRT),0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1O[39:37],Scandoubler Fx,None,HQ2x,CRT 25%,CRT 50%,CRT 75%;",
@@ -298,7 +297,7 @@ artwork #(.IDX(8'd5), .CODE_BITS(7)) artwork
 (
 	.clk(CLK_49M),
 	.sel(status[54:51]), .layer_off({status[60], status[57:55]}), .side_off(status[58]), .zoom(status[59]),
-	.crt_flip(status[36]), .hdmi_flip(status[35]), .turn(status[34]), .avail(art_avail),
+	.crt_flip(status[36]), .hdmi_flip(1'b0), .turn(status[34]), .avail(art_avail),
 	.hdmi_w(HDMI_WIDTH), .hdmi_h(HDMI_HEIGHT),
 	.ioctl_download(ioctl_download), .ioctl_index(ioctl_index), .ioctl_wr(ioctl_wr),
 	.ioctl_addr(ioctl_addr27), .ioctl_dout(ioctl_dout), .ioctl_wait(art_wait),
@@ -315,7 +314,7 @@ assign art_fb = art_run & ~direct_video;
 
 wire rotate_ccw = ~game_flags[7];
 wire no_rotate  = ~game_vert | status[34] | direct_video;
-wire flip       = status[35];
+wire flip       = 1'b0;           // Flip Screen is the board's own mirror (crt_flip), not the frame buffer's
 wire        sr_fb_en, sr_clk, sr_rd, sr_we;
 wire  [4:0] sr_fb_format;
 wire [11:0] sr_fb_w, sr_fb_h;

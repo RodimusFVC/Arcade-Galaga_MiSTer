@@ -39,6 +39,15 @@
         <dip name="Lives" bits="30,31" ids="1,2,3,5"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 04 02 03 09 0C 0A 0B 05 0D 13 14 11 12 16 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bosco1.zip|bosco.zip|namco50.zip|namco51.zip|namco52.zip|namco54.zip">
         <part crc="0d9920e7" name="bos1_1.3n"/>
@@ -73,15 +82,6 @@
         <part crc="3257d11e" name="52xx.bin"/>
         <part repeat="0x400">00</part>
         <part crc="ee7357e0" name="54xx.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 04 02 03 09 0C 0A 0B 05 0D 13 14 11 12 16 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

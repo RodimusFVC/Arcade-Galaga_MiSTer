@@ -422,8 +422,9 @@ dpram_dc #(.widthad_a(14)) speech_rom
 //   pr 6  2K  Xevious fg code C000          pr 7  2K  Xevious bg code C800
 //   pr 8  1K  sprite line buffer (Galaga / Dig Dug, Xevious, Bosconian)
 //   pr 9  1K  Bosconian radar dot line buffer
-ram_pool_pkg::pram_i_t [9:0] pr_i;
-ram_pool_pkg::pram_o_t [9:0] pr_o;
+//   pr 10 64  ER2055 EAROM (stored inverted: an unloaded block reads FF); port A CPU side, port B NVRAM load / save
+ram_pool_pkg::pram_i_t [10:0] pr_i;
+ram_pool_pkg::pram_o_t [10:0] pr_o;
 
 dpram_dc #(.widthad_a(12)) pr_0
 (
@@ -474,6 +475,12 @@ dpram_dc #(.widthad_a(10)) pr_9
 (
     .clock_a(clk), .address_a(pr_i[9].a_addr[9:0]), .data_a(pr_i[9].a_d), .wren_a(pr_i[9].a_we), .q_a(pr_o[9].a_q),
     .clock_b(clk), .address_b(pr_i[9].b_addr[9:0]), .data_b(pr_i[9].b_d), .wren_b(pr_i[9].b_we), .q_b(pr_o[9].b_q)
+);
+
+dpram_dc #(.widthad_a(6)) pr_10
+(
+    .clock_a(clk), .address_a(pr_i[10].a_addr[5:0]), .data_a(pr_i[10].a_d), .wren_a(pr_i[10].a_we), .q_a(pr_o[10].a_q),
+    .clock_b(clk), .address_b(pr_i[10].b_addr[5:0]), .data_b(pr_i[10].b_d), .wren_b(pr_i[10].b_we), .q_b(pr_o[10].b_q)
 );
 
 /////////////////////////////  Board  /////////////////////////////

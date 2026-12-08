@@ -2,14 +2,14 @@ fde8f5a6ba0fe305252b947c737fbb76  rtl/art/art_resample.sv
 2f4e6a07bb125113307136ee2ce94943  rtl/art/artwork.sv
 9df3e9e342b5a11ef5d33fce145602c2  rtl/art/inflate.sv
 529a4b7784fcbbddd6a33dc48caa9567  rtl/art/png_decode.sv
-c179e0d4944c82cf4cdecefaed0a02ab  rtl/chip_pool_pkg.sv
-90c86afff5d538e18fe2494694a598f1  rtl/mister_custom/controllers.sv
+09b9f31220cf973fdaf546e558f93094  rtl/chip_pool_pkg.sv
+abbcd26a89c679f225e8eaec3b51aa6a  rtl/mister_custom/controllers.sv
 bab2fb9019c45977cd047d2cd94bd7ea  rtl/mister_custom/hiscore.v
 895850debf17ba33e5625674ed1c6141  rtl/mister_custom/pause.v
 b47469e471c1de93851bcd4371a8b459  rtl/ram_pool_pkg.sv
 ff9d427a20fefc818ee476c16b5f08d9  rtl/ram_rom/dpram_dc.sv
 9eaf021673e7420682f7cdf2ac78dabe  sys/alsa.sv
-a10466e20716f4b6b1d40388ccf50bd5  sys/arcade_video.v
+13dc975872507f740df9f46a2ab54d92  sys/arcade_video.v
 efc9d8f6bf2c21abc89913c3d7f722a8  sys/ascal.vhd
 f927064d4eb79583ed7da93b43d309f8  sys/audio_out.sv
 1c031135ee455d9dd1dd60e02775719c  sys/build_id.tcl
@@ -17,7 +17,7 @@ f927064d4eb79583ed7da93b43d309f8  sys/audio_out.sv
 4bd71182f66f33051ddf0c48e59be81b  sys/emu_ports.vh
 7f4bb6cb5987073fe44f5ecf0f6a1d8d  sys/f2sdram_safe_terminator.sv
 35a64bef9c109d8f2d06a95bcd7e74c9  sys/gamma_corr.sv
-4cd21c584246ef22a39d798542a654a5  sys/hps_io.sv
+90618846db73aa741d0b4b2cc5c68c17  sys/hps_io.sv
 9c86ef9bc5707f3869b72b607f131fa1  sys/hq2x.sv
 c14bc408c533511d9d28343c251bff38  sys/i2c.v
 bd010225490a2ae5d0484e6faf920e50  sys/i2s.v

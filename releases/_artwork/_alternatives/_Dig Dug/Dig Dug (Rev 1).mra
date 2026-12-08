@@ -40,6 +40,15 @@
         <dip name="Difficulty" bits="24,25" ids="Easy,Medium,Hard,Hardest" values="0,2,1,3"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 04 02 03 09 0C 0A 0B 05 0D 13 14 11 12 16 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="digdug1.zip|digdug.zip|namco51.zip|namco53.zip">
         <part crc="b9198079" name="dd1.1"/>
@@ -71,15 +80,6 @@
         <part crc="c2f57ef8" name="51xx.bin"/>
         <part repeat="0x400">00</part>
         <part crc="b326fecb" name="53xx.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 04 02 03 09 0C 0A 0B 05 0D 13 14 11 12 16 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

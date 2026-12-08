@@ -874,17 +874,18 @@ def mra(g, games, segs, build_inputs, with_art=False):
 {dip_lines}
     </switches>
 
-    <!-- Index 0: CPUs 0x00000/0x08000/0x0C000, gfx 0x10000, PROMs 0x22000, waveform 0x23000, MCUs 0x2C000 -->
-    <rom index="0" md5="none" zip="{zipname}">
-{part_lines(segs.get(0, []))}
-    </rom>
-{sdram}
     <!-- Index 1: board variant, flags, input map (see Arcade-Galaga.sv) -->
     <rom index="1">
         <part>
 {cfg_rows}
         </part>
     </rom>
+
+    <!-- Index 0: CPUs 0x00000/0x08000/0x0C000, gfx 0x10000, PROMs 0x22000, waveform 0x23000, MCUs 0x2C000 -->
+    <rom index="0" md5="none" zip="{zipname}">
+{part_lines(segs.get(0, []))}
+    </rom>
+{sdram}
 {hiscore_xml(g)}{art_xml(art_zip(g, games), g["rot"], {t: port_default(f) for t, f in ports.items()}) if with_art else ""}
     <remark>{remark(g)}</remark>
     <mratimestamp>20261003000000</mratimestamp>
