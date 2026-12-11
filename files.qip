@@ -22,8 +22,8 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/namco_53xx/namco_53xx
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/namco_54xx/namco_54xx.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/namco_54xx_snd/namco_54xx_snd.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/namco_wsg3/namco_wsg3.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mb88/mb88_core.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mb88/mb88.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mb88sv/mb88sv_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mb88sv/mb88sv.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_all.sv
 

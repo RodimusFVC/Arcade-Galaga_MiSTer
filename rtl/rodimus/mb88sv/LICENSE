@@ -1,0 +1,10 @@
+Copyright (C) 2026 Rodimus
+
+mb88sv: SystemVerilog Fujitsu MB88xx 4-bit MCU (rtl/) and its verification (verify/).
+Written from the MB88xx behaviour (Fujitsu MB8841 data sheet; MAME's mb88xx core as the reference); no code from the
+old Dar-derived mb88.
+
+Licence terms: TBD by the maintainer.
+
+verify/testsuite/mame/ contains MAME source (BSD-3-Clause; copyright-holders Ernesto Corvi, see the file headers),
+used only as the lockstep reference, never in rtl/.

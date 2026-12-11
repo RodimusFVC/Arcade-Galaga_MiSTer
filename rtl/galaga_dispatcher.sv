@@ -160,7 +160,7 @@ generate
         wire  [3:0] r0, r1, r2, r3, ol, oh, p;
         wire        o_wr;
         wire [10:0] rom_a;
-        mb88 #(.IRQ_ENTRY_STALL(mi == 2 ? 3 : 0)) mb88
+        mb88sv #(.IRQ_ENTRY_STALL(mi == 2 ? 3 : 0)) mb88
         (
             .clock(clk), .ena(i.ena), .reset_n(i.reset_n), .ram_clr(reset),
             .r0_port_in(i.r_in[3:0]), .r1_port_in(i.r_in[7:4]), .r2_port_in(i.r_in[11:8]), .r3_port_in(i.r_in[15:12]),
